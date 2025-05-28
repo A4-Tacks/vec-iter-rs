@@ -1,0 +1,16 @@
+[package]
+name = "vec-iter"
+version = "0.1.0"
+edition = "2021"
+
+authors = ["A4-Tacks <wdsjxhno1001@163.com>"]
+keywords = ["iterator", "adapter", "vec", "vector", "lazy"]
+categories = ["no-std", "rust-patterns"]
+description = "Lazy collection of iterated element, implementing iterators for random access"
+
+license = "MIT"
+repository = "https://github.com/A4-Tacks/vec-iter-rs"
+
+readme = "README.md"
+
+[dependencies]
