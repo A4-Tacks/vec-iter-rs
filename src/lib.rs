@@ -122,6 +122,21 @@ impl<I: Iterator + Default> Default for VecIter<I> {
 
 #[doc = include_str!("../README.md")]
 pub trait IterVecIterExt: Iterator + Sized {
+    /// Create a [`VecIter`]
+    ///
+    /// # Examples
+    /// ```
+    /// # use vec_iter::IterVecIterExt;
+    /// let mut iter = [0, 1, 2, 3, 4].into_iter().vec_iter();
+    ///
+    /// assert_eq!(iter.next(), Some(0));
+    /// assert_eq!(*iter, [0]);
+    /// assert_eq!(iter.nth(1), Some(2));
+    /// assert_eq!(*iter, [0, 1, 2]);
+    /// assert_eq!(iter.get_req(3), Some(&3));
+    /// assert_eq!(*iter, [0, 1, 2, 3]);
+    /// assert_eq!(iter.into_all_collected(), [0, 1, 2, 3, 4]);
+    /// ```
     fn vec_iter(self) -> VecIter<Self> {
         VecIter { iter: self, collected: vec![] }
     }

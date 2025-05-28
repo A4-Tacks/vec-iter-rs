@@ -1,5 +1,7 @@
 Lazy collection of iterated element, implementing iterators for random access
 
+# Examples
+
 ```rust
 use vec_iter::IterVecIterExt;
 
